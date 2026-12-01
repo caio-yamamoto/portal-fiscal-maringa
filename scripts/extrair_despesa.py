@@ -66,6 +66,14 @@ def main():
                 subnomes[u['cod']] = u['nome']
                 if sk not in subs: subs[sk] = {'emp': [0]*n, 'liq': [0]*n, 'pago': [0]*n}
                 for q in ('emp', 'liq', 'pago'): subs[sk][q][m-1] = u[q]
+        # analítico emitido sem "Emitir Desdobramento" (ex.: o do robô do Power BI, usado no lugar de um que falhou):
+        # sem os subelementos, o acumulado deles repete o do mês anterior (movimento zero no mês), para não ficar negativo
+        sem_sub = [m for m in range(1, n+1) if m in meses and not meses[m][1]['sub'] and meses[m][1]['dot']]
+        for m in sem_sub:
+            print('AVISO %s: o analítico do mês %d não tem os subelementos (emitido sem "Emitir Desdobramento"); '
+                  'o mês fica sem o detalhe por subelemento' % (ano, m))
+            for v in subs.values():
+                for q in ('emp', 'liq', 'pago'): v[q][m-1] = v[q][m-2] if m > 1 else 0
         # acumulado -> mensal (meses ausentes repetem o acumulado anterior)
         def mensal(a):
             res = []; ant = 0
