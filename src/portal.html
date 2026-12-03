@@ -996,7 +996,7 @@ function exCred(m){ const CR = CRED.anos && CRED.anos[curY]; if(!CR) return null
     d.rec.forEach(([f,c,v]) => { if(!passa([f,c])) return; usou = true; F[f] = (F[f]||0)+v; const k = f+'|'+c; N[k] = (N[k]||0)+v; }); if(usou) n++; });
   return {F, N, CR, n}; }
 /* projeção do ano: base no último mês fechado até o mês escolhido; meses restantes vêm do ano anterior */
-function exProj(m){ const A = DATA.anos[curY], A0 = DATA.anos[String(+curY-1)]; if(!A0 || A0.meses<12 || m>=12) return null;
+function exProj(m){ const A = DATA.anos[curY], A0 = DATA.anos[String(+curY-1)]; if(!A0 || A0.meses<12 || (m>=12 && A.parcial!==12)) return null;
   const L = A.parcial===m ? m-1 : m; if(L<1) return null; const map = {}; A0.itens.forEach(([f,c,p,r]) => { map[f+'|'+c] = r; });
   return {L, map, py:String(+curY-1)}; }
 const exPassa = (f,c) => { if(!exQ) return true; const t = exNorm(exQ); return (c && (exNorm(nomeNat(c)).includes(t) || c.includes(exQ) || curtoC(c).includes(exQ))) || f.includes(exQ) || exNorm(nomeFonte(f)).includes(t); };
@@ -1035,7 +1035,7 @@ function desenharExc(){
     + (tc ? ` Suplementado: créditos suplementares por excesso de arrecadação lançados até ${MN[m-1]}, pelo Demonstrativo de Crédito Adicional (emitido em ${S.CR.emissao}).` : '') + ' Os filtros do topo valem para esta seção.';
   const sc = (v, c='') => tc ? `<td class="${c}">${v}</td>` : '';
   const thS = t => tc ? exTh(t,'sup','Suplementado por excesso','wr') + exTh(t,'sal','Saldo a suplementar','wr') : '';
-  const nota = `<p class="note cred">${pj ? `Projeção: realizado de janeiro a ${MN[P.L-1]} de ${curY} mais ${MN[P.L]} a dezembro de ${P.py}, só nas receitas com a mesma fonte e natureza nos dois anos. ` : ''}${tc ? `Saldo a suplementar = excesso − suplementado; negativo indica crédito acima do excesso${pj?' projetado':''}.` : ''}</p>`;
+  const nota = `<p class="note cred">${pj ? `Projeção: realizado de janeiro a ${MN[P.L-1]} de ${curY} mais ${P.L===11?'dezembro':MN[P.L]+' a dezembro'} de ${P.py}, só nas receitas com a mesma fonte e natureza nos dois anos. ` : ''}${tc ? `Saldo a suplementar = excesso − suplementado; negativo indica crédito acima do excesso${pj?' projetado':''}.` : ''}</p>`;
   const filtBtns = `<div class="seg2" id="exfilt" role="group" aria-label="Quais receitas mostrar"><button type="button" data-x="acima" aria-pressed="${exFilt==='acima'}">Com receitas acima do previsto</button>${tp?`<button type="button" data-x="proj" aria-pressed="${exFilt==='proj'}">Com excesso projetado</button>`:''}<button type="button" data-x="saldo" aria-pressed="${exFilt==='saldo'}">Só com saldo positivo</button></div>`;
   let h = '', nRes = 0;
   if(exVis==='fonte'){
@@ -1062,7 +1062,7 @@ function desenharExc(){
       (exGrp!=='nprev' ? `<div class="acoes">${filtBtns}</div>` : '') +
       `<span class="note" style="flex-basis:100%">${notaG}</span></div>`+
       exTabela(`<thead><tr>${exTh('prev','f','Fonte','left')}${exTh('prev','p',rotP)}${exTh('prev','r','Realizado')}${exTh('prev','d','Saldo da fonte')}${thS('prev')}${tp?exTh('prev','pj','Projeção do ano','wr'):''}${tp&&tc?exTh('prev','ps','Saldo a suplementar pela projeção','wr'):''}</tr></thead>`, b, 'prev') +
-      `<p class="note cred">${tc?'Saldo a suplementar = saldo da fonte − suplementado. ':''}${tp?`Projeção do ano: realizado de janeiro a ${MN[P.L-1]} de ${curY} mais ${MN[P.L]} a dezembro de ${P.py}, só nas receitas com a mesma fonte e natureza nos dois anos${tc?'; saldo a suplementar pela projeção = projeção − previsto no ano − suplementado':''}. `:''}Negativo indica crédito acima do excesso.</p></div>`;
+      `<p class="note cred">${tc?'Saldo a suplementar = saldo da fonte − suplementado. ':''}${tp?`Projeção do ano: realizado de janeiro a ${MN[P.L-1]} de ${curY} mais ${P.L===11?'dezembro':MN[P.L]+' a dezembro'} de ${P.py}, só nas receitas com a mesma fonte e natureza nos dois anos${tc?'; saldo a suplementar pela projeção = projeção − previsto no ano − suplementado':''}. `:''}Negativo indica crédito acima do excesso.</p></div>`;
   } else {
     const nat = exVis==='nat';
     $('exlead').textContent = nat
@@ -1077,7 +1077,7 @@ function desenharExc(){
       b += `<tr><td class="nm">${esc(o.nm)}<span class="cd">${curtoC(o.c)} · fonte ${o.f} – ${esc(nomeFonte(o.f))}${obs}</span></td><td>${brl(o.p)}</td><td class="${o.r<0?'neg':''}">${brl(o.r)}</td><td class="${exCls(o.d)}">${signed(brl(o.d))}</td>${sc(brl(o.sup), o.sup>=0.5?'':'mut')}${sc(signed(brl(o.sal)), exCls(o.sal))}${pc(brl(o.pj))}${ps(signed(brl(o.ps)), exCls(o.ps))}</tr>`; });
     b += L.length ? `<tr class="tot"><td class="left">Total (${L.length} ${L.length===1?'receita':'receitas'})</td><td>${brl(tP)}</td><td>${brl(tR)}</td><td class="${exCls(tR-tP)}">${signed(brl(tR-tP))}</td>${sc(brl(tS))}${sc(signed(brl(tR-tP-tS)), exCls(tR-tP-tS))}${pc(brl(tPj))}${ps(signed(brl(tPj-tPa-tS)), exCls(tPj-tPa-tS))}</tr>` : exVazio(nat ? 'Nenhuma receita acima do previsto' : 'Nenhuma receita sem previsão', 8);
     h = (nat ? `<div class="bloco-h"><div class="acoes">${filtBtns}</div></div>` : '') + exTabela(`<thead><tr>${exTh(t0,'nm','Natureza e fonte','left')}${exTh(t0,'p',rotP)}${exTh(t0,'r','Realizado')}${exTh(t0,'d',nat?'Excesso':'Saldo')}${thS(t0)}${tp?exTh(t0,'pj','Projeção do ano','wr'):''}${tp&&tc?exTh(t0,'ps','Saldo a suplementar pela projeção','wr'):''}</tr></thead>`, b, t0) +
-      `<p class="note cred">${tc?'Saldo a suplementar = excesso − suplementado. ':''}${tp?`Projeção do ano: realizado de janeiro a ${MN[P.L-1]} de ${curY} mais ${MN[P.L]} a dezembro de ${P.py}, só nas receitas com a mesma fonte e natureza nos dois anos${tc?'; saldo a suplementar pela projeção = projeção − previsto no ano − suplementado':''}. `:''}Negativo indica crédito acima do excesso.</p>`;
+      `<p class="note cred">${tc?'Saldo a suplementar = excesso − suplementado. ':''}${tp?`Projeção do ano: realizado de janeiro a ${MN[P.L-1]} de ${curY} mais ${P.L===11?'dezembro':MN[P.L]+' a dezembro'} de ${P.py}, só nas receitas com a mesma fonte e natureza nos dois anos${tc?'; saldo a suplementar pela projeção = projeção − previsto no ano − suplementado':''}. `:''}Negativo indica crédito acima do excesso.</p>`;
   }
   const rol = {}; document.querySelectorAll('#exarea .tablebox[data-id]').forEach(el => rol[el.dataset.id] = el.scrollTop);
   $('exarea').innerHTML = h;
