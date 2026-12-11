@@ -25,6 +25,9 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 REPO = AQUI.parent
 RELATORIOS = REPO / "relatorios_locais"
+# cópia de segurança das planilhas originais (só no computador do usuário) numa pasta da rede da Prefeitura:
+# o caminho fica em robo/backup_rede.txt (uma linha), fora do GitHub, porque o repositório é público
+BACKUP_CFG = AQUI / "backup_rede.txt"
 DADOS = REPO / "dados"
 PY = sys.executable
 MESES = {m: i + 1 for i, m in enumerate(["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
@@ -192,6 +195,29 @@ def dados_em_dia() -> bool:
         return False
     gerado = min(j.stat().st_mtime for j in jsons)
     return all(p.stat().st_mtime <= gerado for p in RELATORIOS.rglob("*.xlsx"))
+
+
+def backup_rede() -> bool:
+    """Copia relatorios_locais/ para a pasta da rede indicada em robo/backup_rede.txt com o robocopy: só arquivos novos ou alterados,
+    subpastas incluídas, sem apagar nada no destino. Uma falha (rede fora do ar, sem permissão) só gera aviso."""
+    if os.name != "nt" or not BACKUP_CFG.exists():
+        return False
+    destino = BACKUP_CFG.read_text(encoding="utf-8").strip()
+    if not destino:
+        return False
+    print(f"\nBackup das planilhas em {destino} ...")
+    try:
+        r = subprocess.run(["robocopy", str(RELATORIOS), destino, "/E", "/XO", "/R:2", "/W:5",
+                            "/NP", "/NFL", "/NDL", "/NJH"], capture_output=True, text=True, errors="replace", timeout=900)
+    except Exception as e:  # noqa: BLE001
+        print("AVISO: backup na rede não foi feito:", e)
+        return False
+    if r.returncode < 8:   # 0 a 7 = sucesso no robocopy (1 = copiou arquivos, 0 = nada novo)
+        print("Backup na rede concluído." if r.returncode else "Backup na rede: nada novo para copiar.")
+        return True
+    print(f"AVISO: backup na rede falhou (robocopy código {r.returncode}). O portal não é afetado.")
+    print("\n".join((r.stdout or "").strip().splitlines()[-8:]))
+    return False
 
 
 def main(enviar=True, forcar=False, conferencia=True, siconfi=True) -> bool:

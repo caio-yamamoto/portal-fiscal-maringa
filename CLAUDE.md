@@ -57,6 +57,7 @@ Montar localmente: `bash scripts/atualizar.sh` (gera `site/index.html`). No Wind
 - `robo/robo_unificado.py` NÃO emite o simplificado do portal nem faz essa conferência (deixava a atualização
   lenta): emite só o analítico e envia direto (`atualizar_portal.main(conferencia=False)`). O usuário confere
   depois os PDFs emitidos com o Power BI e o portal. O simplificado do Power BI continua sendo emitido.
+- Backup: no fim do `robo_unificado.py`, `atualizar_portal.backup_rede()` copia `relatorios_locais/` com o robocopy (/E /XO, sem apagar nada) para a pasta da rede indicada em `robo/backup_rede.txt` (só no computador do usuário; fora do GitHub por ser caminho interno). Falha só gera aviso. Criado em 11/12/2026.
 - Pontos a verificar no primeiro teste: seletores do Elotech (vêm do robô do BI e funcionam lá); nomes dos
   arquivos; troca de exercício em janeiro (o mês anterior é de outro ano e hoje fica de fora); tempo do
   `extrair_despesa.py` na primeira execução (lê todos os balancetes; depois usa cache em `cache_desp/`).

@@ -16,6 +16,7 @@ Relatórios emitidos, para o mês vigente e o anterior:
       -> só o analítico acumulado de cada mês, em relatorios_locais/desp<ano>/ (sem o simplificado)
   - Demonstrativo de Crédito Adicional do portal (excesso de arrecadação), de 01/01 ao fim do mês vigente
       -> relatorios_locais/creditos/credito_adicional_excesso_<ano>-<mm>.xlsx (uma falha só gera aviso)
+  no fim: cópia de relatorios_locais/ na pasta da rede indicada em robo/backup_rede.txt (robocopy; uma falha só gera aviso)
 
 Em janeiro, o mês anterior é dezembro do exercício anterior, que o sistema só emite logado naquele exercício:
 o robô emite primeiro os relatórios do exercício vigente e depois troca o sistema para 12/<ano anterior>
@@ -245,6 +246,7 @@ def main():
             print("\nRelatórios emitidos. Atualizando os dados do portal...\n")
             siconfi.join()
             ok = atualizar_portal.main(enviar=enviar, conferencia=False, siconfi=False) and ok
+        atualizar_portal.backup_rede()   # cópia das planilhas na rede; uma falha só gera aviso
     sys.exit(0 if ok else 1)
 
 
