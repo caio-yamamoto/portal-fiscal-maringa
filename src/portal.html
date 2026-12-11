@@ -1840,7 +1840,7 @@ function renderSup(){
   F.forEach(z => { z.s = z.o + z.p - z.q - z.r + z.aj; z.u = z.o + z.p > 0.005 ? (z.q + z.r) / (z.o + z.p) * 100 : null; });
   const T = k => F.reduce((a, z) => a + z[k], 0), to = T('o'), tp = T('p'), tq = T('q'), tr = T('r'), ts = T('s'), base = to + tp;
   const ex = SUP.exercicio, an = SUP.ano_saldo, neg = F.filter(z => z.s < -0.005);
-  $('skt').textContent = `Saldo de superávit ${ex}`; $('spos').textContent = SUP.posicao ? `Posição em ${SUP.posicao}` : '';
+  $('skt').textContent = `Saldo de superávit ${ex}`; $('spos').textContent = [SUP.posicao ? `Posição em ${SUP.posicao}` : '', SUP.alterada ? `planilha alterada em ${SUP.alterada.replace(' ', ' às ')}` : ''].filter(Boolean).join(' · ');
   $('skpis').innerHTML =
     `<div class="kpi"><span class="label">Superávit em 31/12/${an}</span><span class="v">${brl(to)}</span><span class="c">Saldo das fontes, conforme o SIM-AM</span></div>`+
     `<div class="kpi"><span class="label">RAP cancelados em ${ex}</span><span class="v">+${brl(tp)}</span><span class="c">Voltam para o saldo da fonte</span></div>`+

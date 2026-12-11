@@ -8,13 +8,15 @@ Colunas usadas (localizadas pelo cabeçalho, linha com "FONTE"):
   O  SALDO DA FONTE 31/12/AAAA (superávit, confere com o SIM-AM)
   P  RAP CANCELADOS EM <exercício>    Q  SUPLEMENTADO <exercício>     R  SUPLEMENTAÇÕES EM ANDAMENTO <exercício>
   S  SALDO A SUPLEMENTAR = O + P − Q − R (+ ajuste manual, quando a fórmula da planilha tem um: campo 'ajuste')
-Posição: célula "POSIÇÃO EM DD/MM/AAAA" (S2), gravada pelo robô saldo_fonte.
+Posição: célula "POSIÇÃO EM DD/MM/AAAA" (S2), gravada pelo robô saldo_fonte; "alterada": data e hora em que a
+planilha foi salva pela última vez (pega alterações manuais, como um valor lançado em "em andamento").
 
 Conferências: soma das linhas = linha TOTAL nas colunas O, P e Q.
 """
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 
@@ -96,7 +98,9 @@ def main(entrada, saida):
         print("ERRO na conferência da planilha de saldo por fonte:")
         print("\n".join(erros[:20]))
         sys.exit(1)
-    out = {"posicao": posicao, "ano_saldo": ano_saldo, "exercicio": ex,
+    # data em que a planilha foi salva pela última vez: mostra alterações manuais feitas depois da "POSIÇÃO EM"
+    alterada = datetime.fromtimestamp(Path(entrada).stat().st_mtime).strftime("%d/%m/%Y %H:%M")
+    out = {"posicao": posicao, "alterada": alterada, "ano_saldo": ano_saldo, "exercicio": ex,
            "cols": ["fonte", "descricao", "saldo", "rap_cancelado", "suplementado", "em_andamento", "ajuste", "id", "gr"],
            "fontes": fontes}
     json.dump(out, open(saida, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
