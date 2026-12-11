@@ -852,7 +852,9 @@ if (ATU.relatorios) {
   $('hatu').textContent = `Receita e despesa: relatórios emitidos em ${dd}/${m}/${a} às ${h.slice(0,5)}`;
 } else $('hatu').remove();
 const n0 =new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
-const brl = v => { if(v==null) return '–'; const r = Math.round(v); return (r<0?'−':'')+'R$ '+n0.format(Math.abs(r)); };
+/* valores em reais com centavos */
+const n2 = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl = v => { if(v==null) return '–'; const r = Math.round(v*100)/100; return (r<0?'−':'')+'R$ '+n2.format(Math.abs(r)); };
 const dec = (v,d=1) => (v<0?'−':'')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const mi = v => { if(v==null) return '–'; const r=Math.round(v), a=Math.abs(r), s=r<0?'−':''; return a>=1e9 ? s+'R$ '+dec(a/1e9,2)+' bi' : a>=1e6 ? s+'R$ '+dec(a/1e6,2)+' mi' : a>=1e3 ? s+'R$ '+dec(a/1e3,1)+' mil' : s+'R$ '+dec(a,0); };
 const short = v => { if(v==null) return '–'; const a=Math.abs(v), s=v<0?'−':''; return a>=1e9 ? s+'R$ '+dec(a/1e9,2)+' bi' : s+'R$ '+dec(a/1e6,1)+' mi'; };
