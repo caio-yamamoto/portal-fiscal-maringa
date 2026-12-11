@@ -488,7 +488,7 @@ header.pbar .fres{font-size:.76rem;color:var(--accent);font-weight:600;max-width
 }
 
 /* aba saldo de superávit */
-header.pbar .controls.sem-periodo .ctl,header.pbar.em-sup .atu{display:none}
+header.pbar .controls.sem-periodo .ctl,header.pbar.em-sup #hatu,header.pbar:not(.em-sup) #satu{display:none}
 #skpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
 .sec-h .spos{font-size:.78rem;color:var(--muted);margin-left:auto;white-space:nowrap}
 #stab td.nm{min-width:220px}
@@ -549,7 +549,7 @@ header.pbar .controls.sem-periodo .ctl,header.pbar.em-sup .atu{display:none}
   </aside>
   <main class="wrap">
   <header class="pbar">
-    <div class="pt"><h1 id="ptit">Receita</h1><span class="atu" id="hatu"></span></div>
+    <div class="pt"><h1 id="ptit">Receita</h1><span class="atu" id="hatu"></span><span class="atu" id="satu"></span></div>
     <div class="controls">
       <div class="ctl"><span class="lbl" id="yl">Exercício</span><div class="seg" role="group" aria-labelledby="yl" id="years"></div></div>
       <label class="ctl"><span class="lbl" id="mlbl">Acumulado até</span><select id="msel" aria-label="Acumulado até o mês"></select></label>
@@ -698,7 +698,7 @@ header.pbar .controls.sem-periodo .ctl,header.pbar.em-sup .atu{display:none}
       <div class="fl"><label class="note" for="sfonq">Fonte de recursos</label><div class="combo"><input id="sfonq" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sfonl" autocomplete="off" spellcheck="false"><button type="button" class="cx" id="sfonx" aria-label="Limpar fonte" hidden>✕</button><ul id="sfonl" role="listbox" aria-multiselectable="true" aria-label="Fontes de recursos" hidden></ul></div><select id="sfon" multiple hidden aria-hidden="true" tabindex="-1"></select></div>
     </div></div>
     <div class="sec">
-      <div class="sec-h"><h2 id="skt">Saldo de superávit</h2><button type="button" class="info" data-tip="Superávit financeiro de cada fonte de recursos apurado em 31/12 do ano anterior (confere com o SIM-AM do TCE-PR), mais os restos a pagar cancelados no exercício, menos os créditos adicionais abertos com recurso de superávit e as suplementações em andamento (decreto em elaboração, assinatura ou publicação, ainda não lançado no sistema). Fonte: planilha Saldo por fonte da Diretoria de Orçamento, atualizada pelo robô saldo_fonte." aria-label="Sobre o saldo de superávit">i</button><span class="spos" id="spos"></span></div>
+      <div class="sec-h"><h2 id="skt">Saldo de superávit</h2><button type="button" class="info" data-tip="Superávit financeiro de cada fonte de recursos apurado em 31/12 do ano anterior (confere com o SIM-AM do TCE-PR), mais os restos a pagar cancelados no exercício, menos os créditos adicionais abertos com recurso de superávit e as suplementações em andamento (decreto em elaboração, assinatura ou publicação, ainda não lançado no sistema). Fonte: planilha Saldo por fonte da Diretoria de Orçamento, atualizada pelo robô saldo_fonte." aria-label="Sobre o saldo de superávit">i</button></div>
       <div class="kpis" id="skpis"></div>
       <div class="prog" id="sprog"></div>
     </div>
@@ -1840,7 +1840,7 @@ function renderSup(){
   F.forEach(z => { z.s = z.o + z.p - z.q - z.r + z.aj; z.u = z.o + z.p > 0.005 ? (z.q + z.r) / (z.o + z.p) * 100 : null; });
   const T = k => F.reduce((a, z) => a + z[k], 0), to = T('o'), tp = T('p'), tq = T('q'), tr = T('r'), ts = T('s'), base = to + tp;
   const ex = SUP.exercicio, an = SUP.ano_saldo, neg = F.filter(z => z.s < -0.005);
-  $('skt').textContent = `Saldo de superávit ${ex}`; $('spos').textContent = [SUP.posicao ? `Posição em ${SUP.posicao}` : '', SUP.alterada ? `planilha alterada em ${SUP.alterada.replace(' ', ' às ')}` : ''].filter(Boolean).join(' · ');
+  $('skt').textContent = `Saldo de superávit ${ex}`; $('satu').textContent = [SUP.posicao ? `Posição em ${SUP.posicao}` : '', SUP.alterada ? `planilha alterada em ${SUP.alterada.replace(' ', ' às ')}` : ''].filter(Boolean).join(' · ');
   $('skpis').innerHTML =
     `<div class="kpi"><span class="label">Superávit em 31/12/${an}</span><span class="v">${brl(to)}</span><span class="c">Saldo das fontes, conforme o SIM-AM</span></div>`+
     `<div class="kpi"><span class="label">RAP cancelados em ${ex}</span><span class="v">+${brl(tp)}</span><span class="c">Voltam para o saldo da fonte</span></div>`+
