@@ -2118,9 +2118,9 @@ let inicial = false; addEventListener('hashchange',show); show(); clamp(); inici
       pg.addEventListener('change', ev => { if(!ev.target.matches('select')) return; tam = +ev.target.value; try { localStorage.setItem('pfc-pag', tam); } catch(e){} est.forEach(x => x.p = 1); document.querySelectorAll('.tablebox.paginada').forEach(aplica); }); }
     const sig = [e.p, np, n, tam].join('|'); if(pg.dataset.sig === sig) return; pg.dataset.sig = sig;
     pg.innerHTML = `<span class="pg-n">${i0 + 1}–${i1} de <b>${n.toLocaleString('pt-BR')}</b> linhas</span>` +
-      (np > 1 ? `<span class="pg-b"><button type="button" data-p="1" ${e.p <= 1 ? 'disabled' : ''} aria-label="Primeira página" title="Primeira página">«</button><button type="button" data-p="${e.p - 1}" ${e.p <= 1 ? 'disabled' : ''} aria-label="Página anterior" title="Página anterior">‹</button>` +
+      (np > 1 ? `<span class="pg-b"><button type="button" data-p="${e.p - 1}" ${e.p <= 1 ? 'disabled' : ''} aria-label="Página anterior" title="Página anterior">‹</button>` +
         faixa(e.p, np).map(x => x ? `<button type="button" data-p="${x}"${x === e.p ? ' aria-current="page"' : ''}>${x}</button>` : '<span class="pg-r">…</span>').join('') +
-        `<button type="button" data-p="${e.p + 1}" ${e.p >= np ? 'disabled' : ''} aria-label="Próxima página" title="Próxima página">›</button><button type="button" data-p="${np}" ${e.p >= np ? 'disabled' : ''} aria-label="Última página" title="Última página">»</button></span>` : '<span></span>') +
+        `<button type="button" data-p="${e.p + 1}" ${e.p >= np ? 'disabled' : ''} aria-label="Próxima página" title="Próxima página">›</button></span>` : '<span></span>') +
       `<label>Linhas por página <select aria-label="Linhas por página">${TAM.map(v => `<option value="${v}"${v === tam ? ' selected' : ''}>${v || 'Todas'}</option>`).join('')}</select></label>`;
   };
   /* abrir/recolher um item da árvore não muda de página */
