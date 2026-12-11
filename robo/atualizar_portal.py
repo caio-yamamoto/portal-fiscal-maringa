@@ -28,6 +28,7 @@ RELATORIOS = REPO / "relatorios_locais"
 # cópia de segurança das planilhas originais (só no computador do usuário) numa pasta da rede da Prefeitura:
 # o caminho fica em robo/backup_rede.txt (uma linha), fora do GitHub, porque o repositório é público
 BACKUP_CFG = AQUI / "backup_rede.txt"
+SUPERAVIT_CFG = AQUI / "saldo_fonte.txt"   # caminho da planilha "Saldo por fonte AAAA.xls" (uma linha)
 DADOS = REPO / "dados"
 PY = sys.executable
 MESES = {m: i + 1 for i, m in enumerate(["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
@@ -82,6 +83,16 @@ def gerar():
             rodar(PY, REPO / "scripts" / "extrair_creditos.py", RELATORIOS / "creditos", DADOS / "creditos.json")
         except RuntimeError:
             print("AVISO: a planilha de créditos adicionais não passou na conferência; os créditos continuam como estavam.")
+    # saldo de superávit por fonte: planilha "Saldo por fonte AAAA.xls" da rede, atualizada pelo robô saldo_fonte.
+    # O caminho fica em robo/saldo_fonte.txt (fora do GitHub). Na virada do ano, trocar o nome do arquivo ali quando
+    # a planilha nova estiver pronta; até lá o portal continua com a última posição. Uma falha só gera aviso.
+    if SUPERAVIT_CFG.exists():
+        planilha = SUPERAVIT_CFG.read_text(encoding="utf-8").strip()
+        if planilha:
+            try:
+                rodar(PY, REPO / "scripts" / "extrair_superavit.py", planilha, DADOS / "superavit.json")
+            except Exception as e:  # noqa: BLE001 (rede fora do ar, planilha aberta, conferência que não bate)
+                print("AVISO: o saldo de superávit não foi atualizado (continua como estava):", e)
 
 
 def atualizar_siconfi():
@@ -169,8 +180,9 @@ def enviar_github():
     registrar_emissao()
     rodar(GIT, "add", "dados/receita.json", "dados/despesa.json", "dados/atualizacao.json",
           "dados/divida.json", "dados/limites.json", "dados/metas.json")
-    if (DADOS / "creditos.json").exists():
-        rodar(GIT, "add", "dados/creditos.json")
+    for extra in ("creditos.json", "superavit.json"):
+        if (DADOS / extra).exists():
+            rodar(GIT, "add", f"dados/{extra}")
     if subprocess.run([GIT, "diff", "--cached", "--quiet"], cwd=REPO).returncode == 0:
         print("Nada mudou nos dados; nada a enviar.")
         return

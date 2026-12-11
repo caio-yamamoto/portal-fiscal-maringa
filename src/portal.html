@@ -487,6 +487,35 @@ header.pbar .fres{font-size:.76rem;color:var(--accent);font-weight:600;max-width
   .fpanel{left:12px;right:12px;width:auto}
 }
 
+/* aba saldo de superávit */
+header.pbar .controls.sem-periodo .ctl,header.pbar.em-sup .atu{display:none}
+#skpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.sec-h .spos{font-size:.78rem;color:var(--muted);margin-left:auto;white-space:nowrap}
+#stab td.nm{min-width:220px}
+#stab td .z{color:var(--muted)}
+#stab tr>:nth-child(-n+3){width:1%;min-width:0;white-space:nowrap;padding-right:14px}
+#stab td.fte{color:var(--ink);font-weight:600;font-size:.86rem}
+#stab td .cd{display:block;font-size:.7rem;color:var(--muted);font-weight:400}
+#stab td .up{display:block;font-size:.8rem}
+#stab td .bar{min-width:80px}
+#stab tr.rneg td{background:color-mix(in srgb, var(--crit-bg) 45%, var(--surface))}
+#stab tr.rneg td:first-child{box-shadow:inset 4px 0 0 var(--crit)}
+#stab tfoot td{position:sticky;bottom:0;z-index:1;background:var(--surface);box-shadow:inset 0 2px 0 var(--line-2)}
+
+/* tabelas longas: páginas em vez de barra de rolagem (como na plataforma de planejamento) */
+.tablebox.paginada{max-height:none!important;overflow-y:visible;overscroll-behavior:auto}
+.tablebox.paginada.amp{overflow:auto}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;padding:10px 2px 2px;font-size:.8rem;color:var(--muted)}
+.pager .pg-n b{color:var(--ink);font-weight:600}
+.pager .pg-b{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.pager button{min-width:2.1rem;height:2rem;padding:0 8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:8px;font:600 .8rem var(--body);cursor:pointer;font-variant-numeric:tabular-nums}
+.pager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pager button[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .pg-r{color:var(--muted);padding:0 2px}
+.pager label{display:flex;align-items:center;gap:6px}
+.pager select{font:600 .8rem var(--body);padding:5px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink)}
+
 /* telas estreitas: o menu vira faixa no topo */
 @media (max-width:960px){
   .app{grid-template-columns:1fr}
@@ -506,6 +535,7 @@ header.pbar .fres{font-size:.76rem;color:var(--accent);font-weight:600;max-width
     <a href="#receita" data-nav="receita" data-t="Receita"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="10" rx="1.5"/><circle cx="9.5" cy="11" r="2.2"/><circle class="ic-b" cx="18.5" cy="16.5" r="4"/><path d="M18.5 14.6v3.8M16.6 16.5h3.8"/></svg><span>Receita</span></a>
     <a href="#despesa" data-nav="despesa" data-t="Despesa"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="10" rx="1.5"/><circle cx="9.5" cy="11" r="2.2"/><circle class="ic-b" cx="18.5" cy="16.5" r="4"/><path d="M16.6 16.5h3.8"/></svg><span>Despesa</span></a>
     <a href="#rxd" data-nav="rxd" data-t="Receita × Despesa"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="m5 7-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg><span>Receita × Despesa</span></a>
+    <a href="#superavit" data-nav="superavit" data-t="Saldo de superávit"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg><span>Saldo de superávit</span></a>
     <a href="#divida" data-nav="divida" data-t="Dívida consolidada"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18"/></svg><span>Dívida consolidada</span></a>
     <a href="#metas" data-nav="metas" data-t="Metas fiscais"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Metas fiscais</span></a>
     <a href="#limites" data-nav="limites" data-t="Limites legais"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4.2-5"/><path d="M3.5 17h17"/></svg><span>Limites legais</span></a>
@@ -564,7 +594,7 @@ header.pbar .fres{font-size:.76rem;color:var(--accent);font-weight:600;max-width
       <div class="sec-h"><h2>Por natureza de receita</h2><button type="button" class="info" data-tip="Clique em uma linha para abrir os níveis abaixo dela. A busca procura por nome ou código." aria-label="Sobre a tabela por natureza">i</button>
         <div class="right"><button type="button" class="btn" id="natmais" aria-pressed="false">Mais colunas</button></div></div>
       <div class="tools"><input type="search" id="qnat" placeholder="Buscar natureza: IPTU, multas, 1.7.2…" aria-label="Buscar natureza de receita"><button class="btn" type="button" id="abrenat">Abrir tudo</button><button class="btn" type="button" id="fechanat">Recolher</button></div>
-      <div class="tablebox"><table class="clean tree" id="tnat"></table></div>
+      <div class="tablebox pag"><table class="clean tree" id="tnat"></table></div>
     </div>
 
     <div class="sec" data-sub="mes">
@@ -658,6 +688,26 @@ header.pbar .fres{font-size:.76rem;color:var(--accent);font-weight:600;max-width
       <div class="sec-h"><h2>Por fonte de recursos</h2><button type="button" class="info" data-tip="Clique no título de uma coluna para ordenar; clique de novo para inverter a ordem. Clique em uma fonte para ver as receitas que entraram nela e os grupos de despesa pagos com ela. Destaque amarelo (▲ no empenhado): empenhado acima do arrecadado. Destaque vermelho (▼ no saldo): liquidado acima do arrecadado, o caso mais grave. Ordene pelo Empenhado ou pelo Saldo para agrupar essas fontes." aria-label="Sobre a tabela por fonte">i</button>
         <div class="right"><div class="seg2" id="xdest" role="group" aria-label="Mostrar fontes"></div><button type="button" class="btn" id="xmais" aria-pressed="false">Mais colunas</button></div></div>
       <div class="tablebox rolagem"><table class="clean tree" id="xtab"></table></div>
+    </div>
+    </div>
+  </section>
+  <section class="tab" data-sec="superavit" hidden>
+    <div class="soon" id="svazio" hidden><h2>Saldo de superávit</h2><p class="sub">Ainda não há dados da planilha de saldo por fonte.</p></div>
+    <div id="scorpo">
+    <div class="filtros"><div class="frow">
+      <div class="fl"><label class="note" for="sfonq">Fonte de recursos</label><div class="combo"><input id="sfonq" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sfonl" autocomplete="off" spellcheck="false"><button type="button" class="cx" id="sfonx" aria-label="Limpar fonte" hidden>✕</button><ul id="sfonl" role="listbox" aria-multiselectable="true" aria-label="Fontes de recursos" hidden></ul></div><select id="sfon" multiple hidden aria-hidden="true" tabindex="-1"></select></div>
+    </div></div>
+    <div class="sec">
+      <div class="sec-h"><h2 id="skt">Saldo de superávit</h2><button type="button" class="info" data-tip="Superávit financeiro de cada fonte de recursos apurado em 31/12 do ano anterior (confere com o SIM-AM do TCE-PR), mais os restos a pagar cancelados no exercício, menos os créditos adicionais abertos com recurso de superávit e as suplementações em andamento (decreto em elaboração, assinatura ou publicação, ainda não lançado no sistema). Fonte: planilha Saldo por fonte da Diretoria de Orçamento, atualizada pelo robô saldo_fonte." aria-label="Sobre o saldo de superávit">i</button><span class="spos" id="spos"></span></div>
+      <div class="kpis" id="skpis"></div>
+      <div class="prog" id="sprog"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h2>Por fonte de recursos</h2>
+        <div class="right"><div class="seg2" id="sfilt" role="group" aria-label="Mostrar fontes"></div></div></div>
+      <div class="tools"><input type="search" id="sq" placeholder="Buscar por código ou nome da fonte" aria-label="Buscar fonte" autocomplete="off" spellcheck="false"><span class="cont" id="scont"></span></div>
+      <div class="tablebox rolagem"><table class="clean" id="stab"></table></div>
+      <p class="note">Saldo a suplementar = saldo em 31/12 + restos a pagar cancelados − suplementado − suplementações em andamento. Em vermelho, fontes com suplementação acima do saldo. ID, GR e fonte TCE formam o código completo da fonte no sistema, como na planilha.</p>
     </div>
     </div>
   </section>
@@ -1217,7 +1267,7 @@ function syncSide(){ const a = document.querySelector('.side nav.tabs a.on'); if
   const pn = document.createElement('div'); pn.className = 'fpanel'; pn.id = 'fpanel'; pn.hidden = true; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Filtros');
   pn.innerHTML = '<div class="fp-h"><b>Filtros</b><span class="fp-d">Clique e marque um ou mais itens</span><button type="button" class="fp-x">Fechar ✕</button></div>'; bar.appendChild(pn);
   const res = document.createElement('div'); res.className = 'fres'; res.hidden = true; bar.querySelector('.pt').appendChild(res);
-  const M = {receita: $('fbox') && $('fbox').querySelector('.filtros'), despesa: $('dfbox') && $('dfbox').querySelector('.filtros'), rxd: document.querySelector('#xcorpo > .filtros')};
+  const M = {receita: $('fbox') && $('fbox').querySelector('.filtros'), despesa: $('dfbox') && $('dfbox').querySelector('.filtros'), rxd: document.querySelector('#xcorpo > .filtros'), superavit: document.querySelector('#scorpo > .filtros')};
   Object.entries(M).forEach(([k, f]) => { if(!f) return; f.dataset.for = k; pn.appendChild(f); });
   const ativos = f => { const at = [];
     f.querySelectorAll('.chips .chip[aria-pressed="true"]').forEach(c => { if(c !== c.parentNode.firstElementChild) at.push(c.textContent.trim()); });
@@ -1781,6 +1831,49 @@ function renderDiv(){
 /* ===================== FIM DA ABA DÍVIDA ===================== */
 
 /* ===================== ABA METAS FISCAIS ===================== */
+const SUP = __SUP__;
+/* ===================== ABA SALDO DE SUPERÁVIT ===================== */
+let supF = 'mov', supOrd = {k:'fonte', d:1};
+function renderSup(){
+  const F = (SUP.fontes || []).map(x => ({f:x[0], n:x[1], o:x[2], p:x[3], q:x[4], r:x[5], aj:x[6]||0, id:x[7]??'', gr:x[8]??''}));
+  $('svazio').hidden = F.length > 0; $('scorpo').hidden = !F.length; if(!F.length) return;
+  F.forEach(z => { z.s = z.o + z.p - z.q - z.r + z.aj; z.u = z.o + z.p > 0.005 ? (z.q + z.r) / (z.o + z.p) * 100 : null; });
+  const T = k => F.reduce((a, z) => a + z[k], 0), to = T('o'), tp = T('p'), tq = T('q'), tr = T('r'), ts = T('s'), base = to + tp;
+  const ex = SUP.exercicio, an = SUP.ano_saldo, neg = F.filter(z => z.s < -0.005);
+  $('skt').textContent = `Saldo de superávit ${ex}`; $('spos').textContent = SUP.posicao ? `Posição em ${SUP.posicao}` : '';
+  $('skpis').innerHTML =
+    `<div class="kpi"><span class="label">Superávit em 31/12/${an}</span><span class="v">${brl(to)}</span><span class="c">Saldo das fontes, conforme o SIM-AM</span></div>`+
+    `<div class="kpi"><span class="label">RAP cancelados em ${ex}</span><span class="v">+${brl(tp)}</span><span class="c">Voltam para o saldo da fonte</span></div>`+
+    `<div class="kpi"><span class="label">Suplementado em ${ex}</span><span class="v">−${brl(tq)}</span><span class="c">Créditos com recurso de superávit</span></div>`+
+    `<div class="kpi"><span class="label">Suplementações em andamento</span><span class="v">${tr ? '−' + brl(tr) : brl(0)}</span><span class="c">Decretos ainda não lançados no sistema</span></div>`+
+    `<div class="kpi r"><span class="label">Saldo a suplementar</span><span class="v ${ts >= 0 ? 'good-t' : 'crit-t'}">${brl(ts)}</span><span class="c">${neg.length ? `<b class="crit-t">${neg.length} fonte${neg.length > 1 ? 's' : ''} com saldo negativo</b> (${brl(neg.reduce((a, z) => a + z.s, 0))})` : 'Nenhuma fonte com saldo negativo'}</span></div>`;
+  const w = v => Math.max(0, Math.min(100, v / base * 100));
+  $('sprog').innerHTML = `<span class="t">Uso do superávit (saldo em 31/12/${an} + RAP cancelados = ${brl(base)} = 100%)</span>` +
+    `<div class="pbar" role="img" aria-label="Suplementado ${pct(tq / base * 100)}, em andamento ${pct(tr / base * 100)}"><div class="trk stk"><i style="width:${w(tq)}%;background:var(--s1)"></i><i style="width:${w(tr)}%;background:var(--warn)"></i></div></div>` +
+    `<span class="leg"><span><i class="sq"></i>Suplementado ${pct(tq / base * 100)}</span><span><i class="sq" style="background:var(--warn)"></i>Em andamento ${pct(tr / base * 100)}</span><span><i class="sq" style="background:var(--line-2)"></i>Saldo a suplementar ${pct(ts / base * 100)}</span></span>`;
+  const mov = z => [z.o, z.p, z.q, z.r, z.aj].some(v => Math.abs(v) > 0.005);
+  const FL = {mov:['Com valores', mov], pos:['Com saldo', z => z.s > 0.005], neg:['Saldo negativo', z => z.s < -0.005], todas:['Todas', () => true]};
+  $('sfilt').innerHTML = Object.entries(FL).map(([k, [t, f]]) => `<button type="button" data-f="${k}" aria-pressed="${supF === k}">${t} (${F.filter(f).length})</button>`).join('');
+  const sf = $('sfon'); if(!sf.dataset.ok){ sf.innerHTML = `<option value="">Todas as fontes (${F.length})</option>` + F.map(z => `<option value="${esc(z.id + '|' + z.f)}">${esc(z.f)} – ${esc(z.n)}${F.filter(y => y.f === z.f).length > 1 ? ` (ID ${esc(z.id)})` : ''}</option>`).join(''); sf.dataset.ok = '1'; }
+  textoCombos(['sfon']); const fsel = new Set(vs('sfon'));
+  const q = $('sq').value.trim().toLowerCase();
+  let L = F.filter(z => !fsel.size || fsel.has(z.id + '|' + z.f)).filter(FL[supF][1]).filter(z => !q || z.f.includes(q) || z.n.toLowerCase().includes(q) || (z.id + ' ' + z.gr + ' ' + z.f).toLowerCase().includes(q));
+  const k = supOrd.k, d = supOrd.d;
+  L.sort((a, b) => k === 'id' ? d * (String(a.id).localeCompare(String(b.id), 'pt', {numeric:true}) || a.f.localeCompare(b.f, 'pt', {numeric:true})) : k === 'fonte' ? d * a.f.localeCompare(b.f, 'pt', {numeric:true}) : k === 'n' ? d * a.n.localeCompare(b.n, 'pt') : d * ((a[k] ?? -1e18) - (b[k] ?? -1e18)));
+  $('scont').textContent = `${L.length} fonte${L.length === 1 ? '' : 's'}`;
+  const th = (kk, txt, cls = '') => { const on = k === kk; return `<th class="${cls}" aria-sort="${on ? (d > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="srt${on ? ' on' : ''}" data-s="${kk}">${txt}<span aria-hidden="true">${on ? (d > 0 ? ' ▲' : ' ▼') : ' ↕'}</span></button></th>`; };
+  const v = (x, sinal) => Math.abs(x) < 0.005 ? '<span class="z">–</span>' : (sinal && x > 0 ? sinal : '') + brl(x);
+  const S = k2 => L.reduce((a, z) => a + z[k2], 0);
+  $('stab').innerHTML = `<thead><tr>${th('id', 'ID', 'cod')}<th class="cod">GR</th>${th('fonte', 'Fonte TCE', 'cod')}${th('n', 'Descrição', 'nm')}${th('o', `Saldo 31/12/${an}`)}${th('p', 'RAP cancelados')}${th('q', 'Suplementado')}${th('r', 'Em andamento')}${th('s', 'Saldo a suplementar')}${th('u', '% utilizado')}</tr></thead><tbody>` +
+    (L.length ? L.map(z => `<tr class="${z.s < -0.005 ? 'rneg' : ''}"><td class="cod">${esc(z.id)}</td><td class="cod">${esc(z.gr)}</td><td class="cod fte">${esc(z.f)}</td><td class="nm">${esc(z.n)}</td><td>${v(z.o)}</td><td>${v(z.p, '+')}</td><td>${v(z.q)}</td><td>${v(z.r)}</td><td class="${z.s < -0.005 ? 'crit-t' : ''}"><b>${brl(z.s)}</b>${Math.abs(z.aj) > 0.005 ? `<span class="cd" title="A fórmula da planilha tem um ajuste manual de ${brl(z.aj)} nesta fonte">inclui ajuste de ${brl(z.aj)}</span>` : ''}</td><td>${z.u == null ? '<span class="z">–</span>' : `<span class="up">${pct(z.u)}</span>${bar(z.u)}`}</td></tr>`).join('')
+      : `<tr><td colspan="10">Nenhuma fonte${q ? ' encontrada' : ' nesta seleção'}.</td></tr>`) +
+    `</tbody>${L.length ? `<tfoot><tr class="tot"><td></td><td></td><td></td><td class="nm">Total (${L.length} fontes)</td><td>${brl(S('o'))}</td><td>${S('p') ? '+' : ''}${brl(S('p'))}</td><td>${brl(S('q'))}</td><td>${brl(S('r'))}</td><td><b>${brl(S('s'))}</b></td><td></td></tr></tfoot>` : ''}`;
+}
+$('sfilt').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if(!b) return; supF = b.dataset.f; renderSup(); });
+$('sq').addEventListener('input', renderSup);
+COMBO.sfon = fazCombo('sfon', renderSup);
+$('stab').addEventListener('click', e => { const b = e.target.closest('button.srt'); if(!b) return; const k = b.dataset.s; supOrd = supOrd.k === k ? {k, d:-supOrd.d} : {k, d:(k === 'fonte' || k === 'n') ? 1 : -1}; renderSup(); });
+/* ===================== FIM DA ABA SALDO DE SUPERÁVIT ===================== */
 const MET = __MET__;
 const BNL = ['1º bimestre (jan–fev)','2º bimestre (mar–abr)','3º bimestre (mai–jun)','4º bimestre (jul–ago)','5º bimestre (set–out)','6º bimestre (nov–dez)'];
 let curB = ESC.b;
@@ -1990,13 +2083,51 @@ function renderLim(){
 }
 /* ===================== FIM DA ABA LIMITES ===================== */
 
-function refresh(){ $('recorte').hidden = ['divida','limites','metas'].includes(TAB); $('mlbl').textContent = (TAB==='divida'||TAB==='limites') ? 'Posição no fim do' : 'Acumulado até'; if(TAB==='divida') renderDiv(); else if(TAB==='limites') renderLim(); else if(TAB==='metas') renderMet(); else if(TAB==='rxd') renderRxd(); else if(TAB==='despesa') renderDesp(); else { $('msel').disabled = false; render(); } if(window.fresAtualiza) setTimeout(fresAtualiza); }
+function refresh(){ $('recorte').hidden = ['divida','limites','metas','superavit'].includes(TAB); document.querySelector('header.pbar .controls').classList.toggle('sem-periodo', TAB==='superavit'); document.querySelector('header.pbar').classList.toggle('em-sup', TAB==='superavit'); if(TAB==='superavit'){ renderSup(); if(window.fresAtualiza) setTimeout(fresAtualiza); return; } $('mlbl').textContent = (TAB==='divida'||TAB==='limites') ? 'Posição no fim do' : 'Acumulado até'; if(TAB==='divida') renderDiv(); else if(TAB==='limites') renderLim(); else if(TAB==='metas') renderMet(); else if(TAB==='rxd') renderRxd(); else if(TAB==='despesa') renderDesp(); else { $('msel').disabled = false; render(); } if(window.fresAtualiza) setTimeout(fresAtualiza); }
 function show(){ let k=(location.hash||'#receita').slice(1); if(!document.querySelector('[data-sec="'+k+'"]')) k='receita'; const mudou = TAB!==k; TAB = k;
   document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==k);
   document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('on',a.dataset.nav===k); a.setAttribute('aria-current',a.dataset.nav===k?'page':'false');});
   syncSide(); if(mudou && inicial) refresh(); }
 let inicial = false; addEventListener('hashchange',show); show(); clamp(); inicial = true; refresh();
 /* no menu lateral não há cabeçalho compacto ao rolar */
+/* tabelas longas em páginas: "Registros por página" (10, 25, 50, 100 ou todos; fica guardado no navegador).
+   Vale para as tabelas que antes tinham barra de rolagem e para a de natureza da receita. Com a tabela ampliada, mostra tudo. */
+{
+  const TAM = [10, 25, 50, 100, 0];
+  let tam = 25; try { const v = localStorage.getItem('pfc-pag'); if(v != null && TAM.includes(+v)) tam = +v; } catch(e){}
+  const est = new Map();   // página e total de cada tabela (pela posição/id)
+  const chave = b => b.dataset.id || (b.querySelector('table[id]') || {}).id || b.id || '';
+  const faixa = (p, n) => { const s = new Set([1, n, p - 1, p, p + 1].filter(x => x >= 1 && x <= n)); const a = [...s].sort((x, y) => x - y), o = []; a.forEach((x, i) => { if(i && x - a[i - 1] > 1) o.push(0); o.push(x); }); return o; };
+  const aplica = box => {
+    const t = box.querySelector('table'), tb = t && t.tBodies[0]; if(!tb) return;
+    box.classList.add('paginada');
+    const rows = [...tb.rows], n = rows.length, k = chave(box);
+    let pg = box.nextElementSibling && box.nextElementSibling.classList.contains('pager') ? box.nextElementSibling : null;
+    const vazio = n === 1 && rows[0].cells.length === 1;
+    if(n <= TAM[0] || vazio){ rows.forEach(r => { if(r.hidden) r.hidden = false; }); if(pg) pg.remove(); return; }
+    const e = est.get(k) || {p:1, n};
+    if(e.n !== n && !box.dataset.pgAbre) e.p = 1;   // filtro ou busca mudou a lista: volta à 1ª página
+    delete box.dataset.pgAbre;
+    e.n = n; const por = box.classList.contains('amp') || !tam ? n : tam, np = Math.max(1, Math.ceil(n / por)); e.p = Math.min(Math.max(1, e.p), np); est.set(k, e);
+    const i0 = (e.p - 1) * por, i1 = Math.min(n, i0 + por);
+    rows.forEach((r, i) => { const h = i < i0 || i >= i1; if(r.hidden !== h) r.hidden = h; });
+    if(!pg){ pg = document.createElement('div'); pg.className = 'pager'; box.after(pg);
+      pg.addEventListener('click', ev => { const b = ev.target.closest('button[data-p]'); if(!b) return; const x = est.get(chave(box)); x.p = +b.dataset.p; aplica(box); box.scrollIntoView({block:'nearest'}); });
+      pg.addEventListener('change', ev => { if(!ev.target.matches('select')) return; tam = +ev.target.value; try { localStorage.setItem('pfc-pag', tam); } catch(e){} est.forEach(x => x.p = 1); document.querySelectorAll('.tablebox.paginada').forEach(aplica); }); }
+    const sig = [e.p, np, n, tam].join('|'); if(pg.dataset.sig === sig) return; pg.dataset.sig = sig;
+    pg.innerHTML = `<span class="pg-n">${i0 + 1}–${i1} de <b>${n.toLocaleString('pt-BR')}</b> linhas</span>` +
+      (np > 1 ? `<span class="pg-b"><button type="button" data-p="${e.p - 1}" ${e.p <= 1 ? 'disabled' : ''} aria-label="Página anterior">‹</button>` +
+        faixa(e.p, np).map(x => x ? `<button type="button" data-p="${x}"${x === e.p ? ' aria-current="page"' : ''}>${x}</button>` : '<span class="pg-r">…</span>').join('') +
+        `<button type="button" data-p="${e.p + 1}" ${e.p >= np ? 'disabled' : ''} aria-label="Próxima página">›</button></span>` : '<span></span>') +
+      `<label>Linhas por página <select aria-label="Linhas por página">${TAM.map(v => `<option value="${v}"${v === tam ? ' selected' : ''}>${v || 'Todas'}</option>`).join('')}</select></label>`;
+  };
+  /* abrir/recolher um item da árvore não muda de página */
+  document.addEventListener('click', ev => { const b = ev.target.closest('.tablebox.paginada button.tg, #abrenat, #fechanat, #dabre, #dfecha'); if(b){ const box = b.closest('.tablebox') || (b.closest('.sec') || document).querySelector('.tablebox.paginada'); if(box) box.dataset.pgAbre = '1'; } }, true);
+  const todas = () => document.querySelectorAll('.tablebox.rolagem, .tablebox.pag').forEach(aplica);
+  let pend = 0; new MutationObserver(ms => { if(ms.every(m => m.target.closest && m.target.closest('.pager'))) return; cancelAnimationFrame(pend); pend = requestAnimationFrame(todas); })
+    .observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});
+  todas();
+}
 /* botão "Ampliar" em todas as tabelas: mostra a tabela na tela toda (Esc ou "Fechar" volta) */
 {
   const ICO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg>';
