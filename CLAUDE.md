@@ -63,6 +63,7 @@ Montar localmente: `bash scripts/atualizar.sh` (gera `site/index.html`). No Wind
 
 ## Layout
 
+- Layout de sistema (11/12/2026): menu lateral fixo e recolhível (ícones; botão "Recolher menu", estado em localStorage `pfc-menu`); barra do topo (`header.pbar`, fixa) com título da aba, exercício, "Acumulado até" e botão "Filtros", que abre um painel (`#fpanel`) com os filtros da aba (receita, despesa, rxd) e mostra quantos estão ativos e "Filtrado por: …". Último commit antes desse layout: `a1ac16e`.
 - Menu lateral (`aside.side`, azul-marinho) com período, abas, filtros da aba aberta (movidos para `#sidef` pelo JS) e, no pé, Power BI e tema; aplicado em 30/10/2026. Paleta definida no bloco "Menu lateral e paleta de sistema" do `src/portal.html`. Último commit antes do menu lateral: `cb8040b`.
 - Cada aba tem sub-abas (`nav.subtabs` + `data-sub` nas `.sec`; o resumo e os filtros ficam fixos acima). Aplicado em
   29/10/2026. Para voltar ao layout anterior (tudo numa página só), o último commit sem sub-abas é `e0cbe79`

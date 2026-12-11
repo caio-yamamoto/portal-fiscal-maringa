@@ -402,6 +402,91 @@ body.amp-on #ampbar{display:flex}
 #ampbar b{font-family:var(--display);font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ampbar button{font:inherit;font-weight:600;font-size:.86rem;background:#fff;color:#0d2240;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;flex:none}
 
+/* ===================== Layout de sistema: menu recolhível, barra do período, filtros na página ===================== */
+:root{--sidew:248px;--padx:clamp(16px,2.6vw,40px)}
+.app{display:block;padding-left:var(--sidew);min-height:100vh;transition:padding-left .18s ease}
+.app.rec{--sidew:64px}
+.app>main.wrap{padding:0 var(--padx) 48px;gap:24px}
+.side{position:fixed;left:0;top:0;bottom:0;width:var(--sidew);height:auto;z-index:50;padding:0;gap:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;transition:width .18s ease}
+.side-top{display:flex;align-items:center;gap:10px;padding:18px 16px;border-bottom:1px solid var(--side-line);min-height:72px;box-sizing:border-box}
+.side .mark{flex:none;width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 .8rem var(--display)}
+.side-tt{display:flex;flex-direction:column;min-width:0}
+.side .ente{font:700 1.02rem var(--display);color:#fff;white-space:nowrap}
+.side-sub{font-size:.72rem;color:var(--side-mut);white-space:nowrap}
+.side nav.tabs{flex-direction:column;gap:2px;padding:14px 10px;border:0;margin:0}
+.side nav.tabs a,.side-pe a.ext,.side-tog{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--side-mut);font:500 .92rem var(--body);text-decoration:none;white-space:nowrap;position:relative;border:0;margin:0}
+.side .ic{flex:none}
+.side .ic-b{fill:var(--side)}
+.side nav.tabs a:hover,.side-pe a.ext:hover,.side-tog:hover{color:#fff;background:rgba(255,255,255,.07)}
+.side nav.tabs a.on{color:#fff;background:rgba(255,255,255,.12);font-weight:600}
+.side nav.tabs a.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:#6ea2ff}
+.side-pe{margin-top:auto;padding:10px;border-top:1px solid var(--side-line);display:flex;flex-direction:column;gap:6px}
+.side-pe a.ext{color:#9cc2ff}
+.side-pe a.ext:hover{text-decoration:none}
+.side .tema-ctl{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px 4px 8px}
+.side .tema-ctl .lbl{color:var(--side-mut);font-size:.66rem;padding-left:4px}
+.side .seg.tema{display:flex;width:100%;background:transparent;border-color:var(--side-line)}
+.side .seg.tema button{flex:1;padding:6px 4px;font-size:.78rem;color:var(--side-ink)}
+.side-tog{width:100%;background:none;cursor:pointer;text-align:left;color:#9cc2ff;font-weight:600}
+.tog-ic{transition:transform .18s ease}
+/* recolhido: só os ícones; o nome aparece ao passar o mouse */
+.app.rec .side-tt,.app.rec .tema-ctl{display:none}
+.app.rec .side{overflow:visible}
+.app.rec .side-top{justify-content:center;padding:18px 0}
+.app.rec .side nav.tabs a,.app.rec .side-pe a.ext,.app.rec .side-tog{justify-content:center;padding:11px 0}
+.app.rec .side nav.tabs a>span,.app.rec .side-pe a.ext>span,.app.rec .side-tog>span{display:none}
+.app.rec .tog-ic{transform:rotate(180deg)}
+.app.rec .side [data-t]:hover::after,.app.rec .side [data-t]:focus-visible::after{content:attr(data-t);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(8,17,31,.22);border-radius:8px;padding:7px 12px;font:600 .86rem var(--body);white-space:nowrap;z-index:60;pointer-events:none}
+.app.rec .side-tog:hover::after{content:"Expandir menu"}
+/* barra do período, fixa no topo da área de trabalho */
+header.pbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:0 calc(-1*var(--padx));padding:14px var(--padx);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.pbar .pt{display:flex;flex-direction:column;gap:2px;min-width:0}
+header.pbar h1{font:700 1.3rem var(--display);margin:0;color:var(--ink)}
+header.pbar .atu{font-size:.74rem;color:var(--muted)}
+header.pbar .controls{flex-direction:row;align-items:center;gap:10px 18px;flex-wrap:wrap}
+header.pbar .ctl{display:flex;flex-direction:row;align-items:center;gap:8px}
+header.pbar .ctl .lbl{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+header.pbar .seg{background:var(--surface);border-color:var(--line-2)}
+header.pbar .seg button{padding:7px 14px;font-size:.88rem;color:var(--ink-2)}
+header.pbar .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+header.pbar #msel{font:600 .88rem var(--body);padding:7px 30px 7px 12px;border-radius:8px;border:1px solid var(--line-2);background-color:var(--surface);color:var(--ink);min-width:190px}
+.app>main.wrap>section.tab{padding-top:4px}
+/* filtros: botão na barra do topo e painel suspenso */
+details.fbox{display:none!important}
+.fbtn{display:inline-flex;align-items:center;gap:7px;font:600 .88rem var(--body);padding:7px 14px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.fbtn:hover,.fbtn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.fbtn.tem{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.fbtn .fcnt{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.74rem;display:inline-grid;place-items:center;box-sizing:border-box}
+header.pbar .pt{flex:1 1 280px}
+header.pbar .fres{font-size:.76rem;color:var(--accent);font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fpanel{position:absolute;right:var(--padx);top:calc(100% + 6px);width:min(820px,calc(100vw - var(--sidew) - 2*var(--padx)));background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(8,17,31,.22);padding:14px 16px 16px;z-index:45;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.fp-h{display:flex;align-items:baseline;gap:10px}
+.fp-h b{font:700 1rem var(--display);color:var(--ink)}
+.fp-d{font-size:.76rem;color:var(--muted)}
+.fp-x{margin-left:auto;font:600 .8rem var(--body);background:none;border:0;color:var(--accent);cursor:pointer;padding:4px}
+.fpanel .filtros{padding:0;border:0;box-shadow:none;background:none;gap:12px}
+.fpanel .filtros::before{display:none}
+.fpanel .frow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px 12px}
+.fpanel .fl .note{font-size:.74rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.fpanel .combo input{padding:8px 30px 8px 10px;font-size:.88rem;border-color:var(--line-2)}
+.fpanel .chip{padding:5px 11px;font-size:.8rem}
+.fpanel .combo ul{z-index:50}
+/* telas estreitas: o menu vira faixa no topo, sem recolher */
+@media (max-width:960px){
+  .app,.app.rec{padding-left:0;--sidew:auto}
+  .side{position:static;width:auto;overflow:visible}
+  .side-top{min-height:0;padding:12px 16px}
+  .app.rec .side-tt{display:flex}
+  .side nav.tabs{flex-direction:row;overflow-x:auto;padding:6px 8px 8px}
+  .side nav.tabs a>span,.app.rec .side nav.tabs a>span{display:inline}
+  .app.rec .side nav.tabs a{padding:8px 10px}
+  .side nav.tabs a.on::before{left:8px;right:8px;top:auto;bottom:2px;width:auto;height:3px}
+  .side .ic{display:none}
+  .side-pe{display:none}
+  header.pbar{position:relative}
+  .fpanel{left:12px;right:12px;width:auto}
+}
+
 /* telas estreitas: o menu vira faixa no topo */
 @media (max-width:960px){
   .app{grid-template-columns:1fr}
@@ -416,30 +501,30 @@ body.amp-on #ampbar{display:flex}
 
 <div class="app">
   <aside class="side" aria-label="Menu">
-  <header class="top">
-    <div>
-      <!-- nome do portal retirado por enquanto: <h1>Portal de Gestão Orçamentária e Fiscal</h1> -->
-      <span class="ente">Prefeitura de Maringá</span>
-      <span class="atu" id="hatu"></span>
-    </div>
+  <div class="side-top"><span class="mark" aria-hidden="true">PM</span><div class="side-tt"><span class="ente">Prefeitura de Maringá</span><span class="side-sub">Gestão orçamentária e fiscal</span></div></div>
+  <nav class="tabs" aria-label="Seções">
+    <a href="#receita" data-nav="receita" data-t="Receita"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="10" rx="1.5"/><circle cx="9.5" cy="11" r="2.2"/><circle class="ic-b" cx="18.5" cy="16.5" r="4"/><path d="M18.5 14.6v3.8M16.6 16.5h3.8"/></svg><span>Receita</span></a>
+    <a href="#despesa" data-nav="despesa" data-t="Despesa"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="15" height="10" rx="1.5"/><circle cx="9.5" cy="11" r="2.2"/><circle class="ic-b" cx="18.5" cy="16.5" r="4"/><path d="M16.6 16.5h3.8"/></svg><span>Despesa</span></a>
+    <a href="#rxd" data-nav="rxd" data-t="Receita × Despesa"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="m5 7-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg><span>Receita × Despesa</span></a>
+    <a href="#divida" data-nav="divida" data-t="Dívida consolidada"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18"/></svg><span>Dívida consolidada</span></a>
+    <a href="#metas" data-nav="metas" data-t="Metas fiscais"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Metas fiscais</span></a>
+    <a href="#limites" data-nav="limites" data-t="Limites legais"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4.2-5"/><path d="M3.5 17h17"/></svg><span>Limites legais</span></a>
+  </nav>
+  <div class="side-pe">
+    <a class="ext" href="https://app.powerbi.com/view?r=eyJrIjoiYzAxZjU0ZjMtY2MwMS00MDI4LTkzN2UtYTI5YzNjZjU4MmNmIiwidCI6IjkwMjYwOTNlLTNhZTYtNDBmMi1hMWZmLWFlODkxNDNhMDI5MyJ9" target="_blank" rel="noopener noreferrer" data-t="Dashboard no Power BI"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9.3 20V4M14.7 20v-7M20 20V8"/></svg><span>Dashboard no Power BI <span aria-hidden="true">↗</span><span class="sr">(abre em nova aba)</span></span></a>
+    <div class="ctl tema-ctl"><span class="lbl" id="tml">Tema</span><div class="seg tema" role="group" aria-labelledby="tml" id="tema"><button type="button" data-t="auto" title="Segue o tema do computador ou celular">Automático</button><button type="button" data-t="light">Claro</button><button type="button" data-t="dark">Escuro</button></div></div>
+    <button type="button" class="side-tog" id="sidetog" aria-expanded="true" data-t="Expandir menu"><svg class="ic tog-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg><span>Recolher menu</span></button>
+  </div>
+  <div id="sidef" hidden></div>
+  </aside>
+  <main class="wrap">
+  <header class="pbar">
+    <div class="pt"><h1 id="ptit">Receita</h1><span class="atu" id="hatu"></span></div>
     <div class="controls">
       <div class="ctl"><span class="lbl" id="yl">Exercício</span><div class="seg" role="group" aria-labelledby="yl" id="years"></div></div>
       <label class="ctl"><span class="lbl" id="mlbl">Acumulado até</span><select id="msel" aria-label="Acumulado até o mês"></select></label>
-      <div class="ctl"><span class="lbl" id="tml">Tema</span><div class="seg tema" role="group" aria-labelledby="tml" id="tema"><button type="button" data-t="auto" title="Segue o tema do computador ou celular">Automático</button><button type="button" data-t="light">Claro</button><button type="button" data-t="dark">Escuro</button></div></div>
     </div>
   </header>
-  <nav class="tabs" aria-label="Seções">
-    <a href="#receita" data-nav="receita">Receita</a>
-    <a href="#despesa" data-nav="despesa">Despesa</a>
-    <a href="#rxd" data-nav="rxd">Receita × Despesa</a>
-    <a href="#divida" data-nav="divida">Dívida consolidada</a>
-    <a href="#metas" data-nav="metas">Metas fiscais</a>
-    <a href="#limites" data-nav="limites">Limites legais</a>
-    <a class="ext" href="https://app.powerbi.com/view?r=eyJrIjoiYzAxZjU0ZjMtY2MwMS00MDI4LTkzN2UtYTI5YzNjZjU4MmNmIiwidCI6IjkwMjYwOTNlLTNhZTYtNDBmMi1hMWZmLWFlODkxNDNhMDI5MyJ9" target="_blank" rel="noopener noreferrer">Dashboard no Power BI <span aria-hidden="true">↗</span><span class="sr">(abre em nova aba)</span></a>
-  </nav>
-  <div class="side-filtros" id="sidef"></div>
-  </aside>
-  <main class="wrap">
 
   <section class="tab" data-sec="receita">
     <details class="fbox" id="fbox" open>
@@ -1114,15 +1199,45 @@ aplicarTema(TEMA);
 $('tema').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if(!b) return; TEMA = b.dataset.t; try { localStorage.setItem('pfc-tema', TEMA); } catch(e){} aplicarTema(TEMA); });
 
 
-/* ---------- Menu lateral: filtros da aba aberta ficam na lateral ---------- */
-(function(){ const sf = $('sidef');
-  const grupos = [['receita', $('fbox')], ['despesa', $('dfbox')], ['rxd', document.querySelector('#xcorpo > .filtros')]];
-  grupos.forEach(([aba, el]) => { if(!el) return; const g = document.createElement('div'); g.className = 'sgrupo'; g.dataset.for = aba; g.appendChild(el); sf.appendChild(g); });
-  /* tema e link do Power BI vão para o pé do menu, para os filtros ficarem mais perto do topo */
-  const pe = document.createElement('div'); pe.className = 'side-pe'; const ct = $('tema').closest('.ctl'), ex = document.querySelector('.side nav.tabs a.ext');
-  if(ex) pe.appendChild(ex); if(ct) pe.appendChild(ct); sf.parentNode.appendChild(pe);
-})();
-function syncSide(){ document.querySelectorAll('#sidef .sgrupo').forEach(g => g.hidden = g.dataset.for!==TAB); $('sidef').hidden = !['receita','despesa','rxd'].includes(TAB); }
+/* ---------- Menu lateral recolhível; filtros ficam na própria página ---------- */
+function syncSide(){ const a = document.querySelector('.side nav.tabs a.on'); if(a) $('ptit').textContent = a.dataset.t; if(window.fbarSync) fbarSync(); }
+{
+  const tog = $('sidetog'), app = document.querySelector('.app');
+  const aplica = rec => { app.classList.toggle('rec', rec); tog.setAttribute('aria-expanded', !rec); tog.querySelector('span').textContent = rec ? 'Expandir menu' : 'Recolher menu'; };
+  let rec = false; try { rec = localStorage.getItem('pfc-menu') === 'rec'; } catch(e){}
+  aplica(rec);
+  tog.addEventListener('click', () => { rec = !rec; aplica(rec); try { localStorage.setItem('pfc-menu', rec ? 'rec' : 'aberto'); } catch(e){} });
+}
+/* filtros: botão na barra do topo, ao lado do exercício e do mês; abre um painel com os campos da aba aberta */
+{
+  const FUNIL = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>';
+  const bar = document.querySelector('header.pbar'), ctr = bar.querySelector('.controls');
+  const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'fbtn'; bt.setAttribute('aria-expanded', 'false'); bt.setAttribute('aria-controls', 'fpanel');
+  bt.innerHTML = `${FUNIL}<span>Filtros</span><b class="fcnt" hidden></b>`; ctr.appendChild(bt);
+  const pn = document.createElement('div'); pn.className = 'fpanel'; pn.id = 'fpanel'; pn.hidden = true; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Filtros');
+  pn.innerHTML = '<div class="fp-h"><b>Filtros</b><span class="fp-d">Clique e marque um ou mais itens</span><button type="button" class="fp-x">Fechar ✕</button></div>'; bar.appendChild(pn);
+  const res = document.createElement('div'); res.className = 'fres'; res.hidden = true; bar.querySelector('.pt').appendChild(res);
+  const M = {receita: $('fbox') && $('fbox').querySelector('.filtros'), despesa: $('dfbox') && $('dfbox').querySelector('.filtros'), rxd: document.querySelector('#xcorpo > .filtros')};
+  Object.entries(M).forEach(([k, f]) => { if(!f) return; f.dataset.for = k; pn.appendChild(f); });
+  const ativos = f => { const at = [];
+    f.querySelectorAll('.chips .chip[aria-pressed="true"]').forEach(c => { if(c !== c.parentNode.firstElementChild) at.push(c.textContent.trim()); });
+    f.querySelectorAll('.fl').forEach(fl => { const i = fl.querySelector('.combo input'); if(i && i.classList.contains('tem')) at.push(fl.querySelector('.note').textContent.replace(/\s*\(.*\)\s*$/, '').trim() + ': ' + i.value); });
+    return at; };
+  const conta = () => { const f = M[TAB], at = f ? ativos(f) : [], n = bt.querySelector('.fcnt');
+    n.textContent = at.length; n.hidden = !at.length; bt.classList.toggle('tem', at.length > 0);
+    res.hidden = !at.length; res.textContent = at.length ? 'Filtrado por: ' + at.join(' · ') : ''; res.title = res.textContent; };
+  const fecha = () => { pn.hidden = true; bt.setAttribute('aria-expanded', 'false'); };
+  const abre = () => { pn.hidden = false; bt.setAttribute('aria-expanded', 'true'); };
+  bt.addEventListener('click', () => pn.hidden ? abre() : fecha());
+  pn.querySelector('.fp-x').addEventListener('click', fecha);
+  document.addEventListener('click', e => { if(pn.hidden) return; const p = e.composedPath(); if(!p.includes(pn) && !p.includes(bt)) fecha(); });
+  addEventListener('keydown', e => { if(e.key === 'Escape' && !pn.hidden && !e.target.closest('.combo')) { fecha(); bt.focus(); } });
+  window.fbarSync = () => { const tem = !!M[TAB]; bt.hidden = !tem; Object.values(M).forEach(f => f && (f.hidden = f.dataset.for !== TAB)); if(!tem) fecha(); conta(); };
+  window.fresAtualiza = conta;
+  let pf = 0; const mo = new MutationObserver(() => { cancelAnimationFrame(pf); pf = requestAnimationFrame(conta); });
+  Object.values(M).forEach(f => f && mo.observe(f, {subtree:true, attributes:true, attributeFilter:['aria-pressed','class','value']}));
+  pn.addEventListener('input', () => { cancelAnimationFrame(pf); pf = requestAnimationFrame(conta); });
+}
 /* ---------- Eventos ---------- */
 function alternar(e, p){ const multi = e.ctrlKey || e.metaKey || TOQUE;
   if(!p) SEL.clear(); else if(multi) SEL.has(p) ? SEL.delete(p) : SEL.add(p); else if(SEL.size===1 && SEL.has(p)) SEL.clear(); else { SEL.clear(); SEL.add(p); } }
@@ -1875,7 +1990,7 @@ function renderLim(){
 }
 /* ===================== FIM DA ABA LIMITES ===================== */
 
-function refresh(){ $('recorte').hidden = ['divida','limites','metas'].includes(TAB); $('mlbl').textContent = (TAB==='divida'||TAB==='limites') ? 'Posição no fim do' : 'Acumulado até'; if(TAB==='divida') renderDiv(); else if(TAB==='limites') renderLim(); else if(TAB==='metas') renderMet(); else if(TAB==='rxd') renderRxd(); else if(TAB==='despesa') renderDesp(); else { $('msel').disabled = false; render(); } }
+function refresh(){ $('recorte').hidden = ['divida','limites','metas'].includes(TAB); $('mlbl').textContent = (TAB==='divida'||TAB==='limites') ? 'Posição no fim do' : 'Acumulado até'; if(TAB==='divida') renderDiv(); else if(TAB==='limites') renderLim(); else if(TAB==='metas') renderMet(); else if(TAB==='rxd') renderRxd(); else if(TAB==='despesa') renderDesp(); else { $('msel').disabled = false; render(); } if(window.fresAtualiza) setTimeout(fresAtualiza); }
 function show(){ let k=(location.hash||'#receita').slice(1); if(!document.querySelector('[data-sec="'+k+'"]')) k='receita'; const mudou = TAB!==k; TAB = k;
   document.querySelectorAll('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==k);
   document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('on',a.dataset.nav===k); a.setAttribute('aria-current',a.dataset.nav===k?'page':'false');});
